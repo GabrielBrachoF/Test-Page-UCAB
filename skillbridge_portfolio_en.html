@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkillBridge UCAB - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Core CSS */
+        :root { --ucab-green: #006633; --ucab-yellow: #FFCC00; --ucab-light-green: #8CC63F; --bg-color: #F4F7F6; --card-bg: #FFFFFF; --text-primary: #2C3E50; --text-secondary: #64748B; --border-color: #E2E8F0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-primary); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background-color: var(--card-bg); box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.8rem; font-weight: 800; display: flex; align-items: center; }
+        .ucab-green { color: var(--ucab-green); } .ucab-yellow { color: var(--ucab-yellow); }
+        .ucab-badge { font-size: 0.8rem; background-color: var(--ucab-green); color: white; padding: 0.3rem 0.6rem; border-radius: 6px; margin-left: 0.8rem; font-weight: 700; }
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text-secondary); font-weight: 600; transition: color 0.3s; font-size: 1rem; }
+        .nav-links a:hover, .nav-links a.active { color: var(--ucab-green); border-bottom: 2px solid var(--ucab-green); padding-bottom: 0.2rem;}
+        
+        .container { max-width: 1000px; margin: 3rem auto; padding: 0 2rem; }
+        
+        .role-header { background: #FFCC00; color: #333; padding: 2rem; border-radius: 12px; margin-bottom: 3rem; display: flex; align-items: center; gap: 2rem; box-shadow: 0 10px 30px rgba(255, 204, 0, 0.2);}
+        .role-header i { font-size: 4rem; opacity: 0.8; }
+        .role-text h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .role-text p { font-size: 1.1rem; opacity: 0.9; }
+
+        .profile-header { background: var(--card-bg); border-radius: 16px; padding: 3rem; display: flex; gap: 3rem; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.04); margin-bottom: 2rem; border-top: 5px solid var(--ucab-green);}
+        .profile-avatar { width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--ucab-green); object-fit: cover; }
+        .profile-info h2 { font-size: 2.5rem; color: var(--text-primary); margin-bottom: 0.5rem;}
+        .profile-info p { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .rep-big { display: inline-flex; align-items: center; gap: 0.5rem; background: #FFF9E6; color: #D4A017; padding: 0.8rem 1.5rem; border-radius: 30px; font-size: 1.2rem; font-weight: 700; border: 1px solid #FFE680; }
+
+        .section-title { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--text-primary); border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        
+        .badges-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+        .badge-card { background: var(--card-bg); padding: 1.5rem; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.03); text-align: center;}
+        .badge-card i { font-size: 3rem; }
+        .badge-card.gold i { color: #D4A017; } .badge-card.gold { border: 1px solid #FFE680; background: #FFFDF5; }
+        .badge-card.silver i { color: #8A929A; } .badge-card.silver { border: 1px solid #DEE2E6; }
+        .badge-card.bronze i { color: #CD7F32; } .badge-card.bronze { border: 1px solid #F5D0A9; background: #FFF8F0; }
+        .badge-card strong { font-size: 1.1rem; }
+        
+        .history-list { display: flex; flex-direction: column; gap: 1rem; }
+        .history-item { background: var(--card-bg); padding: 1.5rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border-left: 4px solid var(--ucab-green);}
+        .hist-info h3 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+        .hist-info p { color: var(--text-secondary); font-size: 0.95rem; }
+        .verified-stamp { color: var(--ucab-green); font-weight: 700; display: flex; align-items: center; gap: 0.5rem; background: #E6F0EB; padding: 0.5rem 1rem; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><span class="ucab-green">Skill</span><span class="ucab-yellow">Bridge</span> <span class="ucab-badge">UCAB</span></div>
+        <ul class="nav-links">
+            <li><a href="skillbridge_dashboard_en.html">Available Challenges</a></li>
+            <li><a href="skillbridge_environment_en.html">Docker Environments</a></li>
+            <li><a href="skillbridge_portfolio_en.html" class="active">My Portfolio</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="role-header">
+            <i class="fa-solid fa-medal"></i>
+            <div class="role-text">
+                <h1>Role 3: The Reputation Specialist</h1>
+                <p>Presenting the verifiable portfolio. The platform uses a system of "Skill Badges" and Reputation (similar to StackOverflow or GitHub) based on the quality of submitted solutions. This acts as a real, verifiable cover letter for future employers.</p>
+            </div>
+        </div>
+
+        <div class="profile-header">
+            <img src="https://ui-avatars.com/api/?name=Andres+Perez&background=006633&color=fff&size=200" alt="Avatar" class="profile-avatar">
+            <div class="profile-info">
+                <h2>Andres Perez</h2>
+                <p>Computer Engineering Student (8th Semester) | Top 5% Contributor</p>
+                <div class="rep-big"><i class="fa-solid fa-star"></i> 1,250 Reputation Score</div>
+            </div>
+        </div>
+
+        <h3 class="section-title">Verified Skill Badges</h3>
+        <div class="badges-grid">
+            <div class="badge-card gold">
+                <i class="fa-brands fa-python"></i>
+                <strong>Python Pro</strong>
+                <span style="font-size: 0.85rem; color: #666;">Top 10% in algorithms</span>
+            </div>
+            <div class="badge-card silver">
+                <i class="fa-brands fa-git-alt"></i>
+                <strong>Git Master</strong>
+                <span style="font-size: 0.85rem; color: #666;">Flawless PR merges</span>
+            </div>
+            <div class="badge-card bronze">
+                <i class="fa-brands fa-docker"></i>
+                <strong>Docker Novice</strong>
+                <span style="font-size: 0.85rem; color: #666;">Completed 2 CI/CD challenges</span>
+            </div>
+            <div class="badge-card gold">
+                <i class="fa-brands fa-java"></i>
+                <strong>Java Backend</strong>
+                <span style="font-size: 0.85rem; color: #666;">Concurrency Expert</span>
+            </div>
+        </div>
+
+        <h3 class="section-title">Completed Micro-Internships (Verifiable Portfolio)</h3>
+        <div class="history-list">
+            <div class="history-item">
+                <div class="hist-info">
+                    <h3>Fix Race Condition in Auth Module</h3>
+                    <p>TechCorp Solutions • Completed in 5 days • +500 Rep</p>
+                </div>
+                <div class="verified-stamp"><i class="fa-solid fa-certificate"></i> Verified by TechCorp</div>
+            </div>
+            <div class="history-item">
+                <div class="hist-info">
+                    <h3>Design Payment Gateway Mockups</h3>
+                    <p>DesignStudio • Completed in 3 days • +300 Rep</p>
+                </div>
+                <div class="verified-stamp"><i class="fa-solid fa-certificate"></i> Verified by Prof. Maria</div>
+            </div>
+            <div class="history-item">
+                <div class="hist-info">
+                    <h3>Optimize SQL Queries for Analytics Dashboard</h3>
+                    <p>DataBank SA • Completed in 10 days • +450 Rep</p>
+                </div>
+                <div class="verified-stamp"><i class="fa-solid fa-certificate"></i> Verified by DataBank</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

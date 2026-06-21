@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkillBridge UCAB - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Core CSS */
+        :root { --ucab-green: #006633; --ucab-yellow: #FFCC00; --ucab-light-green: #8CC63F; --bg-color: #F4F7F6; --card-bg: #FFFFFF; --text-primary: #2C3E50; --text-secondary: #64748B; --border-color: #E2E8F0; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-primary); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background-color: var(--card-bg); box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 1.8rem; font-weight: 800; display: flex; align-items: center; }
+        .ucab-green { color: var(--ucab-green); } .ucab-yellow { color: var(--ucab-yellow); }
+        .ucab-badge { font-size: 0.8rem; background-color: var(--ucab-green); color: white; padding: 0.3rem 0.6rem; border-radius: 6px; margin-left: 0.8rem; font-weight: 700; }
+        .nav-links { display: flex; list-style: none; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text-secondary); font-weight: 600; transition: color 0.3s; font-size: 1rem; }
+        .nav-links a:hover, .nav-links a.active { color: var(--ucab-green); border-bottom: 2px solid var(--ucab-green); padding-bottom: 0.2rem;}
+        .user-profile { display: flex; align-items: center; gap: 1.5rem; }
+        .reputation-score { background-color: #FFF9E6; color: #D4A017; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; box-shadow: inset 0 0 0 1px #FFE680; }
+        .user-profile img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--ucab-green); }
+        
+        .container { max-width: 1200px; margin: 3rem auto; padding: 0 2rem; }
+        .hero-banner { background: linear-gradient(135deg, var(--ucab-green) 0%, #004d26 100%); border-radius: 16px; padding: 3rem; color: white; margin-bottom: 3rem; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 102, 51, 0.2); }
+        .hero-banner::after { content: '\f19d'; font-family: 'FontAwesome'; position: absolute; right: 5%; bottom: -20%; font-size: 12rem; opacity: 0.1; transform: rotate(-15deg); }
+        .hero-banner h1 { font-size: 2.5rem; margin-bottom: 1rem; font-weight: 800; max-width: 800px; }
+        .hero-banner p { font-size: 1.2rem; opacity: 0.9; max-width: 700px; line-height: 1.6; }
+        
+        .section-header { margin-bottom: 2rem; }
+        .section-header h2 { font-size: 1.8rem; color: var(--text-primary); }
+        
+        .challenge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2rem; }
+        .challenge-card { background: var(--card-bg); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.04); border-top: 5px solid var(--ucab-green); transition: transform 0.3s; display: flex; flex-direction: column; }
+        .challenge-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+        .company-logo { width: 60px; height: 60px; background: var(--bg-color); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.5rem; }
+        .time-tag { background: #E6F0EB; color: var(--ucab-green); padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; display: inline-block; margin-bottom: 1rem; }
+        .challenge-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .company-name { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; }
+        .desc { color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1; }
+        .tech-stack { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;}
+        .tech { background: var(--bg-color); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; color: var(--text-secondary); font-weight: 500; }
+        .footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.5rem; }
+        .reward { color: #D4A017; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        .btn { background: var(--ucab-green); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none;}
+        .btn:hover { background: #004D26; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="ucab-green">Skill</span><span class="ucab-yellow">Bridge</span> <span class="ucab-badge">UCAB</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="skillbridge_dashboard_en.html" class="active">Available Challenges</a></li>
+            <li><a href="skillbridge_environment_en.html">Docker Environments</a></li>
+            <li><a href="skillbridge_portfolio_en.html">My Portfolio</a></li>
+        </ul>
+        <div class="user-profile">
+            <div class="reputation-score"><i class="fa-solid fa-star"></i> 1,250 Rep</div>
+            <img src="https://ui-avatars.com/api/?name=Student+UCAB&background=006633&color=fff&size=150" alt="Profile">
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-banner">
+            <h1>Role 1: The Product Visionary</h1>
+            <p><strong>The Problem:</strong> The Gap Between Academic Projects and Industry Demands.<br>
+            <strong>The Solution:</strong> A platform where companies and professors post 1-week "Micro-Internships" (Challenges) for students to gain real-world experience using agile methodologies and team collaboration tools.</p>
+        </div>
+
+        <div class="section-header">
+            <h2>Industry Challenges Wall</h2>
+        </div>
+
+        <div class="challenge-grid">
+            <div class="challenge-card">
+                <div class="company-logo" style="color:#0052CC; background:#E6EFFF;"><i class="fa-brands fa-github"></i></div>
+                <span class="time-tag"><i class="fa-regular fa-clock"></i> 1 Week</span>
+                <h3>Fix this bug in an open-source repo</h3>
+                <div class="company-name">By: <strong>TechCorp Solutions</strong></div>
+                <p class="desc">We need to resolve a critical concurrency issue in our main library. You will work with Pull Requests and agile methodologies.</p>
+                <div class="tech-stack">
+                    <span class="tech"><i class="fa-brands fa-java"></i> Java</span>
+                    <span class="tech"><i class="fa-solid fa-code-branch"></i> Git</span>
+                </div>
+                <div class="footer">
+                    <div class="reward"><i class="fa-solid fa-medal"></i> 500 Rep + Badge</div>
+                    <a href="skillbridge_environment_en.html" class="btn">Accept Challenge</a>
+                </div>
+            </div>
+
+            <div class="challenge-card">
+                <div class="company-logo" style="color:#F24E1E; background:#FCECE8;"><i class="fa-brands fa-figma"></i></div>
+                <span class="time-tag"><i class="fa-regular fa-clock"></i> 3 Days</span>
+                <h3>Design the mockup of this feature</h3>
+                <div class="company-name">By: <strong>Prof. Maria Gomez (DesignStudio)</strong></div>
+                <p class="desc">Create the user flow and UI design for the new payment screen using Material Design components.</p>
+                <div class="tech-stack">
+                    <span class="tech"><i class="fa-brands fa-figma"></i> Figma</span>
+                    <span class="tech"><i class="fa-solid fa-pen-nib"></i> UI/UX</span>
+                </div>
+                <div class="footer">
+                    <div class="reward"><i class="fa-solid fa-medal"></i> 300 Rep + Badge</div>
+                    <a href="skillbridge_environment_en.html" class="btn">Accept Challenge</a>
+                </div>
+            </div>
+            
+            <div class="challenge-card">
+                <div class="company-logo" style="color:#00758F; background:#E6F4F7;"><i class="fa-solid fa-database"></i></div>
+                <span class="time-tag"><i class="fa-regular fa-clock"></i> 2 Weeks</span>
+                <h3>Optimize SQL Queries</h3>
+                <div class="company-name">By: <strong>DataBank SA</strong></div>
+                <p class="desc">Analyze and optimize a set of complex queries that are causing bottlenecks in the staging environment.</p>
+                <div class="tech-stack">
+                    <span class="tech"><i class="fa-solid fa-database"></i> SQL</span>
+                    <span class="tech"><i class="fa-brands fa-docker"></i> Docker</span>
+                </div>
+                <div class="footer">
+                    <div class="reward"><i class="fa-solid fa-medal"></i> 800 Rep + Badge</div>
+                    <a href="skillbridge_environment_en.html" class="btn">Accept Challenge</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
